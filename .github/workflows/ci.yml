@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: lint, typecheck e testes
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: rls_demo
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: dev_admin
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d rls_demo"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      # Throwaway database of this job, same development values as .env.example.
+      DATABASE_URL: postgres://postgres:dev_admin@127.0.0.1:54329/rls_demo
+      APP_DATABASE_URL: postgres://rls_app:dev_app@127.0.0.1:54329/rls_demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: matriz do README gerada a partir dos testes
+        run: npm run matrix:check
+      - name: gera a matriz para conferência
+        if: failure()
+        run: npm run matrix || true
+      - name: publica a matriz gerada
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolation-matrix
+          path: |
+            README.md
+            docs/isolation-matrix.md
+
+  secrets:
+    name: varredura de segredos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

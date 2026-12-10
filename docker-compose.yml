@@ -1,0 +1,21 @@
+# Local PostgreSQL for development and tests only.
+# The password below is an obvious development value. Do not reuse it.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rls_demo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dev_admin
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rls_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
