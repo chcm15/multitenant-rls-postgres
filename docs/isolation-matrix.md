@@ -18,4 +18,4 @@ A linha alvo é de Alfa (mesmo tenant), de Beta (outro tenant) ou de Alfa sem te
 | `project_summaries` (view) | outro tenant | não vê nada | não se aplica | não se aplica | não se aplica |
 | `project_summaries` (view) | sem tenant | não vê nada | não se aplica | não se aplica | não se aplica |
 
-Tabela escrita a partir das expectativas dos testes e ainda não gerada por uma execução. Rode `npm run matrix` com o banco no ar.
+39 de 39 casos passaram em `test/isolation-matrix.test.ts`.

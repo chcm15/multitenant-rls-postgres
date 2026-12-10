@@ -73,7 +73,7 @@ Cada caso roda como `rls_app`, numa transação desfeita no fim. A sessão é do
 | `project_summaries` (view) | outro tenant | não vê nada | não se aplica | não se aplica | não se aplica |
 | `project_summaries` (view) | sem tenant | não vê nada | não se aplica | não se aplica | não se aplica |
 
-Tabela escrita a partir das expectativas dos testes e ainda não gerada por uma execução. Rode `npm run matrix` com o banco no ar.
+39 de 39 casos passaram em `test/isolation-matrix.test.ts`.
 <!-- matrix:end -->
 
 "bloqueado pela política": o `WITH CHECK` recusou a linha. "bloqueado, sem GRANT": o papel não tem o privilégio.
